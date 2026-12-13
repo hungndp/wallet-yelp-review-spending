@@ -1,35 +1,49 @@
-// Your Wallet's One-Line Yelp Review of Your Spending (make.fun micro)
-// One line, 174 characters (gate: 1-199). Written fresh for this bounty;
-// deterministic: the same bytes on every run, no input, no network.
-// The wallet is the reviewer: nine years of service, one dead phone at
-// the taco counter, and Priya ends up paying — hence the single star.
+// Wallet Yelp micro, v2: the reviewer is the wallet itself, seams
+// splitting in his pocket while its slots keep feeding a meditation
+// subscription he opened once — then Maya covers his dinner.
+// Deterministic by construction: no input, no network, same bytes
+// every run. 174 characters, inside the 1-199 gate.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const OUTPUT_DIR = "/output";
-const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
+const GATE_MIN_CHARS = 1;
+const GATE_MAX_CHARS = 199;
+const OUTPUT_FILENAME = "entry.txt";
 
-const reviewLine =
-  "★☆☆☆☆ 1 star, would not be carried again: 9 years I held his rent, receipts and lucky $2; at 9:14pm his phone died mid-tap on Priya's $63 tacos, I sat in his coat—Priya paid.";
-
-// Write the review exactly once, with its trailing newline, so every
-// run produces byte-identical output for the grader to read.
-function writeEntry(text: string): void {
-  mkdirSync(OUTPUT_DIR, { recursive: true });
-  writeFileSync(OUTPUT_FILE, text + "\n", "utf8");
+function outputDir(): string {
+  return process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 }
 
-// Guard the gate locally: a blank or over-length review should fail
-// loudly here rather than silently score zero in a blind round.
-function assertWithinGate(text: string): void {
-  const chars = [...text].length;
-  if (chars < 1 || chars > 199) {
-    throw new Error(`review line is ${chars} chars, outside the 1-199 gate`);
+const starVerdict = "★☆☆☆☆ 1 star, seams splitting in his pocket:";
+const subscriptionGripe =
+  "19 months my slots fed a $12.99 meditation app opened once,";
+const dinnerSting =
+  "yet he told Maya he was too broke for her $18 dinner—she covered him.";
+
+const reviewLine = [starVerdict, subscriptionGripe, dinnerSting].join(" ");
+
+// Persist the review with one trailing newline; creating the output
+// directory first keeps a bare grader sandbox from failing the run.
+function persistReview(text: string): void {
+  const dir = outputDir();
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(`${dir}/${OUTPUT_FILENAME}`, `${text}\n`, "utf8");
+}
+
+// Fail loudly on a blank or over-length line here, rather than
+// silently scoring zero when the sealed gate reads the file.
+function checkGate(text: string): void {
+  const charCount = Array.from(text).length;
+  const insideGate = charCount >= GATE_MIN_CHARS && charCount <= GATE_MAX_CHARS;
+  if (!insideGate) {
+    throw new Error(
+      `wallet review is ${charCount} chars; gate is ${GATE_MIN_CHARS}-${GATE_MAX_CHARS}`,
+    );
   }
 }
 
-function main(): void {
-  assertWithinGate(reviewLine);
-  writeEntry(reviewLine);
+function run(): void {
+  checkGate(reviewLine);
+  persistReview(reviewLine);
 }
 
-main();
+run();

@@ -6,9 +6,9 @@
 
 One line, 174 characters: a worn-out wallet's Yelp review of the owner who keeps emptying it — built for make.fun's "Your Wallet's One-Line Yelp Review of Your Spending" bounty. The entry is the line itself: `main.ts` writes it to `/output/entry.txt`, byte-identical on every run.
 
-> ★☆☆☆☆ 1 star, would not be carried again: 9 years I held his rent, receipts and lucky $2; at 9:14pm his phone died mid-tap on Priya's $63 tacos, I sat in his coat—Priya paid.
+> ★☆☆☆☆ 1 star, seams splitting in his pocket: 19 months my slots fed a $12.99 meditation app opened once, yet he told Maya he was too broke for her $18 dinner—she covered him.
 
-The review opens with the star rating and verdict, earns its fondness with nine years of rent, receipts and a lucky $2 only a wallet would know about, then lands the betrayal: replaced by a phone tap that died mid-payment while the wallet sat abandoned in a coat — and the cost falls on Priya, in the last two words.
+The wallet opens on its own splitting seams, tallies nineteen months of slots feeding a meditation app opened exactly once, then lands the sting: too broke for Maya's dinner, so Maya paid.
 
 ## Run it
 
